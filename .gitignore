@@ -15,7 +15,8 @@
 
 # next.js
 /.next/
-/out/
+# /out/ is intentionally committed: the production server serves it directly
+# after a `git pull`, so the built site must live in the repo.
 
 # production
 /build

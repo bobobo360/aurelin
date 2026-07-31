@@ -9,8 +9,37 @@ no backend required.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build (all pages prerender statically)
+npm run build    # static export -> out/
 ```
+
+## Deploy
+
+The site is a static export (`output: "export"` in `next.config.ts`), so the
+production server needs no Node.js — it just serves files.
+
+The built site is committed to the repo under `out/`, so deploying is a pull:
+
+```bash
+git pull          # on the server
+```
+
+Point the web root at the `out/` directory, **not** the repo root.
+
+- nginx: `root /path/to/aurelin/out;`
+- Apache: `DocumentRoot /path/to/aurelin/out`
+- cPanel/shared hosting: upload the contents of `out/` into `public_html`
+
+**After any code change, rebuild and commit the output — otherwise the server
+keeps serving the old site:**
+
+```bash
+npm run build
+git add -A && git commit -m "..." && git push
+```
+
+Routes are emitted as directories (`/watches/index.html`) via
+`trailingSlash: true`, so no rewrite rules are needed. For a custom 404,
+point the server's error page at `out/404.html`.
 
 ## Stack
 
